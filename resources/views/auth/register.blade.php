@@ -9,7 +9,9 @@
             {{-- End Header --}}
 
             {{-- Start Signup Form --}}
-            <form class="mt-6 space-y-5" action="#" method="POST" id="signupForm">
+            <form class="mt-6 space-y-5" action="/register" method="POST" id="signupForm">
+                @csrf
+
                 {{-- Start Name Input --}}
                 <div>
                     <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
@@ -72,13 +74,13 @@
 
                 {{-- Start Confirm Password Input --}}
                 <div>
-                    <label for="confirm-password" class="block text-sm font-medium text-gray-700 mb-1">Confirm
+                    <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-1">Confirm
                         Password</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <i class="fas fa-lock text-gray-400"></i>
                         </div>
-                        <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password"
+                        <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password"
                             required
                             class="input-focus pl-10 block w-full px-3 py-3 border border-gray-300 rounded-md focus:outline-none"
                             placeholder="••••••••">
@@ -114,7 +116,7 @@
                 {{-- End Submit Button --}}
             </form>
             {{-- End Signup Form --}}
-            
+
             {{-- Start Login Link --}}
             <div class="mt-6 text-center">
                 <p class="text-sm text-gray-600">
