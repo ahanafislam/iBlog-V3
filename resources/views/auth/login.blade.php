@@ -12,7 +12,8 @@
             {{-- End Header --}}
 
             {{-- Start Login Form --}}
-            <form class="mt-8 space-y-6" action="#" method="POST">
+            <form class="mt-8 space-y-6" action="/login" method="POST">
+                @csrf
                 <div class="rounded-md shadow-sm space-y-4">
                     {{-- Start Email Input --}}
                     <div>
@@ -21,9 +22,12 @@
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <i class="fas fa-envelope text-gray-400"></i>
                             </div>
-                            <input id="email" name="email" type="email" autocomplete="email" required
+                            <input id="email" name="email" type="email" autocomplete="email"
                                 class="input-focus pl-10 block w-full px-3 py-3 border border-gray-300 rounded-md focus:outline-none"
                                 placeholder="you@example.com">
+                            @error('email')
+                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                            @enderror
                         </div>
                     </div>
                     {{-- End Email Input --}}
@@ -39,15 +43,17 @@
                                 <i class="fas fa-lock text-gray-400"></i>
                             </div>
                             <input id="password" name="password" type="password" autocomplete="current-password"
-                                required
                                 class="input-focus pl-10 block w-full px-3 py-3 border border-gray-300 rounded-md focus:outline-none"
                                 placeholder="••••••••">
-                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            @error('password')
+                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                            @enderror
+                            {{-- <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
                                 <button type="button" class="text-gray-400 hover:text-gray-500 focus:outline-none"
                                     id="togglePassword">
                                     <i class="fas fa-eye-slash" id="passwordIcon"></i>
                                 </button>
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
                     {{-- End Password Input --}}
@@ -55,9 +61,9 @@
 
                 {{-- Start Remember Me Checkbox --}}
                 <div class="flex items-center">
-                    <input id="remember-me" name="remember-me" type="checkbox"
+                    <input id="remember" name="remember" type="checkbox"
                         class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
-                    <label for="remember-me" class="ml-2 block text-sm text-gray-700">Remember me</label>
+                    <label for="remember" class="ml-2 block text-sm text-gray-700">Remember me</label>
                 </div>
                 {{-- End Remember Me Checkbox --}}
 

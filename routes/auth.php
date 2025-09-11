@@ -10,3 +10,4 @@ Route::post('/register', [RegisteredUserController::class, 'store']);
 
 // Login Routes
 Route::get('/login', [SessionController::class, 'create'])->name('login');
+Route::post('/login', [SessionController::class, 'store']);
