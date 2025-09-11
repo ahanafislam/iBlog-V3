@@ -55,14 +55,20 @@
             <button class="md:hidden text-gray-600" id="mobile-menu-button">
                 <i class="fas fa-bars text-xl"></i>
             </button>
+
             @auth
+
+            @if (auth()->user()->role !== app\Enums\Role::Reader)
             <a href="/dashboard" class="block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">
                 Dashboard
             </a>
+            @endif
 
             <form method="POST" action="/logout">
                 @csrf
-                <button type="submit" class="block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">Log Out</button>
+                <button type="submit"
+                    class="block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">Log
+                    Out</button>
             </form>
             @endauth
 
@@ -77,8 +83,7 @@
     <!-- Mobile Menu -->
     <div id="mobile-menu" class="hidden md:hidden bg-white shadow-md">
         <div class="container mx-auto px-4 py-4">
-            <a href="#" class="block py-2 text-blue-600 font-medium">Home</a>
-            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600 transition">Articles</a>
+            <a href="/" class="block py-2 text-blue-600 font-medium">Home</a>
             <div class="relative">
                 <button
                     class="block py-2 text-gray-600 hover:text-blue-600 transition flex items-center w-full text-left mobile-dropdown-toggle">
@@ -97,13 +102,13 @@
                             </button>
                             <div class="hidden pl-4 mobile-dropdown-submenu">
                                 @foreach ($category->children as $child)
-                                <a href="#" class="block py-2 text-gray-600 hover:text-blue-600 transition">{{
+                                <a href="/posts?category={{$child->slug}}" class="block py-2 text-gray-600 hover:text-blue-600 transition">{{
                                     $child->title }}</a>
                                 @endforeach
                             </div>
                         </div>
                         @else
-                        <a href="#" class="block py-2 text-gray-600 hover:text-blue-600 transition">{{ $category->title
+                        <a href="/posts?category={{$category->slug}}" class="block py-2 text-gray-600 hover:text-blue-600 transition">{{ $category->title
                             }}</a>
                         @endif
                         @endforeach
@@ -112,6 +117,23 @@
             </div>
             <a href="#" class="block py-2 text-gray-600 hover:text-blue-600 transition">About</a>
             <a href="#" class="block py-2 text-gray-600 hover:text-blue-600 transition">Contact</a>
+
+            <!-- Auth Links for Mobile -->
+            <div class="border-t border-gray-200 mt-4 pt-4">
+                @auth
+                    @if (auth()->user()->role !== app\Enums\Role::Reader)
+                        <a href="/dashboard" class="block py-2 text-gray-700 font-medium hover:text-blue-600 transition">Dashboard</a>
+                    @endif
+                    <form method="POST" action="/logout">
+                        @csrf
+                        <button type="submit" class="block w-full text-left py-2 text-gray-700 font-medium hover:text-blue-600 transition">
+                            Log Out
+                        </button>
+                    </form>
+                @else
+                    <a href="/login" class="block py-2 text-gray-700 font-medium hover:text-blue-600 transition">Login</a>
+                @endauth
+            </div>
         </div>
     </div>
 </header>
