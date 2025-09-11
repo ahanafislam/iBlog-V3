@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureUserHasRole;
 use App\Providers\ViewServiceProvider;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -16,14 +17,16 @@ return Application::configure(basePath: dirname(__DIR__))
             Route::middleware('web')
                 ->group(base_path('routes/auth.php'));
             // For Dashboard Routes
-            Route::middleware(['web', 'auth'])
+            Route::middleware(['web', 'auth', 'role:admin,creator'])
                 ->prefix('dashboard')
                 ->name('dashboard.')
                 ->group(base_path('routes/dashboard.php'));
         }
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'role' => EnsureUserHasRole::class
+        ]);
     })
     ->withProviders([ViewServiceProvider::class])
     ->withExceptions(function (Exceptions $exceptions): void {
