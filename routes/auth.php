@@ -5,10 +5,21 @@ use App\Http\Controllers\Auth\SessionController;
 use Illuminate\Support\Facades\Route;
 
 // Register Routes
-Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
-Route::post('/register', [RegisteredUserController::class, 'store']);
+Route::get('/register', [RegisteredUserController::class, 'create'])
+    ->name('register')
+    ->middleware('guest');
+
+Route::post('/register', [RegisteredUserController::class, 'store'])
+    ->middleware('guest');
 
 // Session Routes
-Route::get('/login', [SessionController::class, 'create'])->name('login');
-Route::post('/login', [SessionController::class, 'store']);
-Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
+Route::get('/login', [SessionController::class, 'create'])
+    ->name('login')
+    ->middleware('guest');
+
+Route::post('/login', [SessionController::class, 'store'])
+    ->middleware('guest');
+
+Route::post('/logout', [SessionController::class, 'destroy'])
+    ->name('logout')
+    ->middleware('auth');

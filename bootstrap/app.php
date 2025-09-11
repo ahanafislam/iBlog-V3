@@ -16,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
             Route::middleware('web')
                 ->group(base_path('routes/auth.php'));
             // For Dashboard Routes
-            Route::middleware(['web'])
+            Route::middleware(['web', 'auth'])
                 ->prefix('dashboard')
                 ->name('dashboard.')
                 ->group(base_path('routes/dashboard.php'));
