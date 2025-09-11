@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
@@ -15,7 +16,7 @@ class SessionController extends Controller
         return view('auth.login');
     }
 
-    public function store()
+    public function store(): RedirectResponse
     {
         $validatedData = request()->validate([
             'email' => 'required|email',
@@ -38,5 +39,15 @@ class SessionController extends Controller
                 "text" => "Welcome back, {$user->name}"
             ]);
 
+    }
+
+    public function destroy(): RedirectResponse
+    {
+        Auth::logout();
+
+        request()->session()->invalidate();
+        request()->session()->regenerateToken();
+
+        return redirect('/');
     }
 }
