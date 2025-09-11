@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,8 +12,13 @@
 <body class="bg-gray-50 font-sans">
     <x-partials.navbar></x-partials.navbar>
     <main>
+        {{-- Start Toaster Section --}}
+        <x-ui.toaster></x-ui.toaster>
+        {{-- End Toaster Section --}}
+
         {{ $slot }}
     </main>
     <x-partials.footer></x-partials.footer>
 </body>
+
 </html>

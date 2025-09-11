@@ -19,9 +19,12 @@
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <i class="fas fa-user text-gray-400"></i>
                         </div>
-                        <input id="name" name="name" type="text" autocomplete="name" required
+                        <input value="{{ old("name") }}" id="name" name="name" type="text" autocomplete="name"
                             class="input-focus pl-10 block w-full px-3 py-3 border border-gray-300 rounded-md focus:outline-none"
                             placeholder="John Doe">
+                        @error('name')
+                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
                 {{-- End Name Input --}}
@@ -33,9 +36,12 @@
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <i class="fas fa-envelope text-gray-400"></i>
                         </div>
-                        <input id="email" name="email" type="email" autocomplete="email" required
+                        <input value="{{ old("email") }}" id="email" name="email" type="email" autocomplete="email"
                             class="input-focus pl-10 block w-full px-3 py-3 border border-gray-300 rounded-md focus:outline-none"
                             placeholder="you@example.com">
+                        @error('email')
+                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                        @enderror
                     </div>
                     <p class="mt-1 text-xs text-gray-500" id="emailHelp">We'll never share your email with anyone else.
                     </p>
@@ -49,15 +55,18 @@
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <i class="fas fa-lock text-gray-400"></i>
                         </div>
-                        <input id="password" name="password" type="password" autocomplete="new-password" required
+                        <input value="{{ old("password") }}" id="password" name="password" type="password" autocomplete="new-password"
                             class="input-focus pl-10 block w-full px-3 py-3 border border-gray-300 rounded-md focus:outline-none"
                             placeholder="••••••••">
-                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                        @error('password')
+                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                        @enderror
+                        {{-- <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
                             <button type="button" class="text-gray-400 hover:text-gray-500 focus:outline-none"
                                 id="togglePassword">
                                 <i class="fas fa-eye-slash" id="passwordIcon"></i>
                             </button>
-                        </div>
+                        </div> --}}
                     </div>
                     {{-- Start Password Strength Meter --}}
                     <div class="mt-2 grid grid-cols-4 gap-1">
@@ -80,12 +89,14 @@
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <i class="fas fa-lock text-gray-400"></i>
                         </div>
-                        <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password"
-                            required
+                        <input value="{{ old("password_confirmation") }}" id="password_confirmation" name="password_confirmation" type="password"
+                            autocomplete="new-password"
                             class="input-focus pl-10 block w-full px-3 py-3 border border-gray-300 rounded-md focus:outline-none"
                             placeholder="••••••••">
                     </div>
-                    <p class="mt-1 text-xs text-red-500 hidden" id="passwordMatchError">Passwords do not match.</p>
+                    @error('password')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
                 {{-- End Confirm Password Input --}}
 
