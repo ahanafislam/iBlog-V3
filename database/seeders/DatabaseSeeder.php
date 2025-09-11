@@ -15,10 +15,26 @@ class DatabaseSeeder extends Seeder
     {
         User::factory(10)->create();
 
-        // User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        User::factory()->create([
+            'name' => 'Admin Khan',
+            'email' => 'admin@email.com',
+            'password' => 'Laravel@12345',
+            'role' => 'admin'
+        ]);
+
+        User::factory()->create([
+            'name' => 'Creator Khan Zero',
+            'email' => 'creator@email.com',
+            'password' => "Laravel@12345",
+            'role' => 'creator'
+        ]);
+
+        User::factory()->create([
+            'name' => 'Creator Khan One',
+            'email' => 'creator1@email.com',
+            'password' => "Laravel@12345",
+            'role' => 'creator'
+        ]);
 
         $this->call([
             CategorySeeder::class,

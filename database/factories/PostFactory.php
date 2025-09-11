@@ -35,6 +35,7 @@ class PostFactory extends Factory
             'thumbnail_path' => $thumbnailPath,
             'title' => $this->faker->unique()->sentence(),
             'content' => $this->faker->paragraphs(100, true),
+            'is_published' => true,
         ];
     }
 }

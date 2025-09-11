@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string("thumbnail_path", 2048)->nullable();
             $table->string("title")->unique();
             $table->text('content');
+            $table->boolean('is_published')->default(false);
             $table->timestamps();
         });
     }

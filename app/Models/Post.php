@@ -16,8 +16,16 @@ class Post extends Model
         "content",
         "thumbnail_path",
         "category_id",
-        "author_id"
+        "author_id",
+        "is_published"
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_published' => 'boolean'
+        ];
+    }
 
     public function author(): BelongsTo
     {
