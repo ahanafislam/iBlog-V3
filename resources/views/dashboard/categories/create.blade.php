@@ -33,6 +33,7 @@
                 <select id="parent_id" name="parent_id"
                     class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 bg-white focus:ring-blue-500 focus:border-blue-500">
                     <option value="" selected disabled class="text-gray-300">Select Parent Category</option>
+                    <option value="">N/A (Top Level)</option>
                     @foreach ($categories as $category)
                     <option value="{{ $category->id }}" {{ old('parent_id') == $category->id ? 'selected' : '' }}>{{ $category->title }}</option>
                     @endforeach

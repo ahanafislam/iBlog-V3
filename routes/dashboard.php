@@ -8,10 +8,13 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [DashboardController::class, 'index']);
 
 // Categories Routes
-Route::middleware('can:admin-access')->group(function () {
-    Route::get('/categories', [CategoryController::class, 'index']);
-    Route::get('/categories/create', [CategoryController::class, 'create']);
-    Route::post('/categories/create', [CategoryController::class, 'store']);
+Route::prefix('categories')->middleware('can:admin-access')->group(function () {
+    Route::get('/', [CategoryController::class, 'index']);
+    Route::get('/create', [CategoryController::class, 'create']);
+    Route::post('/create', [CategoryController::class, 'store']);
+    Route::get('/{category}/edit', [CategoryController::class, 'edit']);
+    Route::put('/{category}', [CategoryController::class, 'update']);
+    Route::delete('/{category}', [CategoryController::class, 'destroy']);
 });
 
 // Posts Routes
