@@ -17,13 +17,13 @@
                         </dt>
                         <dd class="flex items-baseline">
                             <div class="text-2xl font-semibold text-gray-900">
-                                42
+                                {{ $postCount }}
                             </div>
-                            <div class="ml-2 flex items-baseline text-sm font-semibold text-green-600">
+                            {{-- <div class="ml-2 flex items-baseline text-sm font-semibold text-green-600">
                                 <i class="fas fa-arrow-up text-xs"></i>
                                 <span class="sr-only">Increased by</span>
                                 12% from last month
-                            </div>
+                            </div> --}}
                         </dd>
                     </div>
                 </div>
@@ -38,17 +38,17 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dt class="text-sm font-medium text-gray-500 truncate">
-                            Total Views
+                            Total Categories
                         </dt>
                         <dd class="flex items-baseline">
                             <div class="text-2xl font-semibold text-gray-900">
-                                5,248
+                                {{ $categoryCount }}
                             </div>
-                            <div class="ml-2 flex items-baseline text-sm font-semibold text-green-600">
+                            {{-- <div class="ml-2 flex items-baseline text-sm font-semibold text-green-600">
                                 <i class="fas fa-arrow-up text-xs"></i>
                                 <span class="sr-only">Increased by</span>
                                 24% from last month
-                            </div>
+                            </div> --}}
                         </dd>
                     </div>
                 </div>
@@ -59,21 +59,21 @@
             <div class="px-4 py-5 sm:p-6">
                 <div class="flex items-center">
                     <div class="flex-shrink-0 bg-green-500 rounded-md p-3">
-                        <i class="fas fa-comments text-white text-xl"></i>
+                        <i class="fa-solid fa-users text-white text-xl"></i>
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dt class="text-sm font-medium text-gray-500 truncate">
-                            Comments
+                            Total Users
                         </dt>
                         <dd class="flex items-baseline">
                             <div class="text-2xl font-semibold text-gray-900">
-                                128
+                                {{ $userCount }}
                             </div>
-                            <div class="ml-2 flex items-baseline text-sm font-semibold text-green-600">
+                            {{-- <div class="ml-2 flex items-baseline text-sm font-semibold text-green-600">
                                 <i class="fas fa-arrow-up text-xs"></i>
                                 <span class="sr-only">Increased by</span>
                                 8% from last month
-                            </div>
+                            </div> --}}
                         </dd>
                     </div>
                 </div>
@@ -84,21 +84,21 @@
             <div class="px-4 py-5 sm:p-6">
                 <div class="flex items-center">
                     <div class="flex-shrink-0 bg-yellow-500 rounded-md p-3">
-                        <i class="fas fa-thumbs-up text-white text-xl"></i>
+                        <i class="fa-solid fa-comments text-white text-xl"></i>
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dt class="text-sm font-medium text-gray-500 truncate">
-                            Likes
+                            Total Comments
                         </dt>
                         <dd class="flex items-baseline">
                             <div class="text-2xl font-semibold text-gray-900">
-                                842
+                                50
                             </div>
-                            <div class="ml-2 flex items-baseline text-sm font-semibold text-red-600">
+                            {{-- <div class="ml-2 flex items-baseline text-sm font-semibold text-red-600">
                                 <i class="fas fa-arrow-down text-xs"></i>
                                 <span class="sr-only">Decreased by</span>
                                 3% from last month
-                            </div>
+                            </div> --}}
                         </dd>
                     </div>
                 </div>
@@ -112,92 +112,38 @@
                 <h3 class="text-lg font-medium leading-6 text-gray-900">Recent Articles</h3>
             </div>
             <div class="divide-y divide-gray-200">
-                <div class="px-4 py-4 sm:px-6 hover:bg-gray-50">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center">
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center text-sm text-gray-500 mb-1">
-                                    <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-md text-xs mr-2">Web
-                                        Development</span>
-                                    <span>Published May 15, 2023</span>
-                                </div>
-                                <h4 class="text-md font-medium text-gray-900 truncate">The Future of Web
-                                    Development in 2023</h4>
-                                <div class="mt-2 flex">
-                                    <span class="inline-flex items-center text-sm">
-                                        <span class="text-gray-500"><i class="fas fa-eye mr-1"></i> 1,248
-                                            views</span>
-                                        <span class="mx-2">•</span>
-                                        <span class="text-gray-500"><i class="far fa-comment mr-1"></i> 8
-                                            comments</span>
-                                    </span>
+                @forelse ($recentPosts as $post)
+                    <div class="px-4 py-4 sm:px-6 hover:bg-gray-50">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center text-sm text-gray-500 mb-1">
+                                        @if ($post->category)
+                                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-md text-xs mr-2">{{ $post->category->title }}</span>
+                                        @endif
+                                        <span>Published {{ $post->created_at->format('M d, Y') }}</span>
+                                    </div>
+                                    <h4 class="text-md font-medium text-gray-900 truncate">{{ $post->title }}</h4>
+                                    <div class="mt-2 flex">
+                                        <span class="inline-flex items-center text-sm">
+                                            <span class="text-gray-500">by {{ $post->author->name }}</span>
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="ml-4 flex-shrink-0">
-                            <a href="#" class="text-blue-600 hover:text-blue-800">View</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="px-4 py-4 sm:px-6 hover:bg-gray-50">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center">
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center text-sm text-gray-500 mb-1">
-                                    <span
-                                        class="bg-blue-100 text-blue-800 px-2 py-1 rounded-md text-xs mr-2">React</span>
-                                    <span>Published July 5, 2023</span>
-                                </div>
-                                <h4 class="text-md font-medium text-gray-900 truncate">React 18: What's New
-                                    and Improved</h4>
-                                <div class="mt-2 flex">
-                                    <span class="inline-flex items-center text-sm">
-                                        <span class="text-gray-500"><i class="fas fa-eye mr-1"></i> 980
-                                            views</span>
-                                        <span class="mx-2">•</span>
-                                        <span class="text-gray-500"><i class="far fa-comment mr-1"></i> 5
-                                            comments</span>
-                                    </span>
-                                </div>
+                            <div class="ml-4 flex-shrink-0">
+                                <a href="#" class="text-blue-600 hover:text-blue-800">View</a>
                             </div>
                         </div>
-                        <div class="ml-4 flex-shrink-0">
-                            <a href="#" class="text-blue-600 hover:text-blue-800">View</a>
-                        </div>
                     </div>
-                </div>
-
-                <div class="px-4 py-4 sm:px-6 hover:bg-gray-50">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center">
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center text-sm text-gray-500 mb-1">
-                                    <span
-                                        class="bg-blue-100 text-blue-800 px-2 py-1 rounded-md text-xs mr-2">TypeScript</span>
-                                    <span>Published June 22, 2023</span>
-                                </div>
-                                <h4 class="text-md font-medium text-gray-900 truncate">TypeScript 5.0:
-                                    Advanced Features Explained</h4>
-                                <div class="mt-2 flex">
-                                    <span class="inline-flex items-center text-sm">
-                                        <span class="text-gray-500"><i class="fas fa-eye mr-1"></i> 850
-                                            views</span>
-                                        <span class="mx-2">•</span>
-                                        <span class="text-gray-500"><i class="far fa-comment mr-1"></i> 3
-                                            comments</span>
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="ml-4 flex-shrink-0">
-                            <a href="#" class="text-blue-600 hover:text-blue-800">View</a>
-                        </div>
+                @empty
+                    <div class="px-4 py-4 sm:px-6">
+                        <p class="text-gray-500">No recent articles found.</p>
                     </div>
-                </div>
+                @endforelse
             </div>
             <div class="px-4 py-4 sm:px-6 border-t border-gray-200 bg-gray-50 text-right">
-                <a href="#" class="text-sm font-medium text-blue-600 hover:text-blue-500">View all
+                <a href="/dashboard/posts" class="text-sm font-medium text-blue-600 hover:text-blue-500">View all
                     articles</a>
             </div>
         </div>
