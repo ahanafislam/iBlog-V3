@@ -5,30 +5,35 @@ $contentManagementLinks = [
 'url' => '/dashboard/categories/create',
 'icon' => 'fas fa-pen',
 'active' => request()->is('dashboard/categories/create'),
+'have-access' => auth()->user()?->can('admin-access')
 ],
 [
 'label' => 'Category List',
 'url' => '/dashboard/categories',
 'icon' => 'fas fa-pen',
 'active' => request()->is('dashboard/categories'),
+'have-access' => auth()->user()?->can('admin-access')
 ],
 [
 'label' => 'Create Post',
 'url' => '/dashboard/posts/create',
 'icon' => 'fa-solid fa-blog',
 'active' => request()->is('dashboard/posts/create'),
+'have-access' => true
 ],
 [
 'label' => 'All Posts',
 'url' => '/dashboard/posts',
 'icon' => 'fas fa-folder',
 'active' => request()->is('dashboard/posts'),
+'have-access' => true
 ],
 [
 'label' => 'Tags',
 'url' => '#',
 'icon' => 'fas fa-tags',
 'active' => request()->is('dashboard/tags*'),
+'have-access' => true
 ],
 ];
 
@@ -38,18 +43,21 @@ $analyticsNReportsLinks = [
 'url' => '#',
 'icon' => 'fas fa-eye',
 'active' => request()->is('dashboard/traffic*'),
+'have-access' => true
 ],
 [
 'label' => 'Audience',
 'url' => '#',
 'icon' => 'fas fa-users',
 'active' => request()->is('dashboard/audience*'),
+'have-access' => true
 ],
 [
 'label' => 'Reports',
 'url' => '#',
 'icon' => 'fas fa-receipt',
 'active' => request()->is('dashboard/reports*'),
+'have-access' => true
 ],
 ];
 
@@ -59,18 +67,21 @@ $userSettingsLinks = [
 'url' => '#',
 'icon' => 'fas fa-user',
 'active' => request()->is('dashboard/profile*'),
+'have-access' => true
 ],
 [
 'label' => 'Security',
 'url' => '#',
 'icon' => 'fas fa-lock',
 'active' => request()->is('dashboard/security*'),
+'have-access' => true
 ],
 [
 'label' => 'Notifications',
 'url' => '#',
 'icon' => 'fas fa-bell',
 'active' => request()->is('dashboard/notifications*'),
+'have-access' => true
 ],
 ];
 @endphp
