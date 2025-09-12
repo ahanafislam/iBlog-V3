@@ -64,7 +64,7 @@
                                 {{ $post->category->title }}
                             </td>
                             <td class="px-2 py-4 text-sm font-medium actions-column cursor-default">
-                                <a href="#" class="text-indigo-600 hover:text-indigo-900 mr-2" title="Click For Edit">Edit</a>
+                                <a href="/dashboard/posts/{{$post->id}}/edit" class="text-indigo-600 hover:text-indigo-900 mr-2" title="Click For Edit">Edit</a>
                                 <a href="#" class="text-red-600 hover:text-red-900" title="Click For Delete">Delete</a>
                             </td>
                         </tr>

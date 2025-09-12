@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Post;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PostController extends Controller
 {
@@ -52,7 +53,7 @@ class PostController extends Controller
             $validatedData['thumbnail_path'] = $request->file('thumbnail_path')->store('thumbnails', 'public');
         }
 
-        $validatedData['author_id'] = 1;
+        $validatedData['author_id'] = Auth::user()->id;
 
         Post::create($validatedData);
 
@@ -63,8 +64,18 @@ class PostController extends Controller
             ]);
     }
 
-    public function edit(): View
+    public function edit(Post $post): View
     {
-        return view('dashboard.posts.edit');
+        $categories = Category::orderBy('title', 'asc')->get();
+
+        return view('dashboard.posts.edit',[
+            'categories' => $categories,
+            'post' => $post
+        ]);
+    }
+
+    public function update(Request $request, Post $post)
+    {
+        dd($request->all());
     }
 }
