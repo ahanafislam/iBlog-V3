@@ -44,8 +44,12 @@
                             {{ $category->parent->title ?? "N/A" }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                            <a href="/dashboard/categories/{{$category->id}}/edit" class="text-indigo-600 hover:text-indigo-900 mr-2">Edit</a>
-                            <a href="#" class="text-red-600 hover:text-red-900">Delete</a>
+                            <a href="/dashboard/categories/{{$category->id}}/edit"
+                                class="text-indigo-600 hover:text-indigo-900 mr-2">Edit</a>
+                            <button type="button" class="text-red-600 hover:text-red-900 ml-4 delete-button"
+                                data-url="/dashboard/categories/{{ $category->id }}">
+                                Delete
+                            </button>
                         </td>
                     </tr>
                     @endforeach
@@ -57,4 +61,6 @@
             {{ $categories->links() }}
         </div>
     </div>
+    <x-ui.delete-modal title="Delete Post"
+        text="Are you sure you want to delete this category? This action cannot be undone." />
 </x-layouts.dashboard>

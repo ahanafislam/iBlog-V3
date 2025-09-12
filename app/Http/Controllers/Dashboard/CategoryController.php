@@ -62,7 +62,7 @@ class CategoryController extends Controller
     public function update(Request $request, Category $category): RedirectResponse
     {
         $validatedData = $request->validate([
-            'title' => ['required','min:2', Rule::unique('categories')->ignore($category->id)],
+            'title' => ['required', 'min:2', Rule::unique('categories')->ignore($category->id)],
             'slug' => ['required', Rule::unique('categories')->ignore($category->id)],
             'parent_id' => 'nullable',
             'description' => 'required|min:10'
@@ -74,6 +74,25 @@ class CategoryController extends Controller
             ->with("message", [
                 "type" => "success",
                 "text" => "Category Has Been Updated Successfully!"
+            ]);
+    }
+
+    public function destroy(Category $category): RedirectResponse
+    {
+        if ($category->posts()->count() > 0) {
+            return redirect('/dashboard/categories')
+                ->with("message", [
+                    "type" => "error",
+                    "text" => "Cannot delete a category that has posts assigned to it."
+                ]);
+        }
+
+        $category->delete();
+
+        return redirect('/dashboard/categories')
+            ->with("message", [
+                "type" => "success",
+                "text" => "Category Has Been Deleted Successfully!"
             ]);
     }
 }

@@ -49,7 +49,7 @@ $style = $colors[$type] ?? $colors['success'];
         };
 
         // Set a timeout to auto-close the toaster
-        const autoCloseTimeout = setTimeout(hideToaster, 3000); // 2 seconds
+        const autoCloseTimeout = setTimeout(hideToaster, 5000); // 5 seconds
 
         // Add click event listener to the close button
         if (closeButton) {
