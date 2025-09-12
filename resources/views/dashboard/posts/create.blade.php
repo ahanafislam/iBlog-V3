@@ -55,6 +55,15 @@
             </div>
             {{-- End Content Section --}}
 
+            {{-- Publish Checkbox --}}
+            <div class="flex items-center">
+                <input type="hidden" name="is_published" value="0">
+                <input id="is_published" name="is_published" type="checkbox" value="1"
+                    {{ old('is_published', true) ? 'checked' : '' }}
+                    class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                <label for="is_published" class="ml-2 block text-sm text-gray-900">Publish Post</label>
+            </div>
+
             {{-- Start Submit Button Section --}}
             <div class="text-right">
                 <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded-md">

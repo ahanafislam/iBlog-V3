@@ -60,7 +60,7 @@ class HomeController extends Controller
             ],
         ];
 
-        $recentPosts = Post::latest()->take(3)->get();
+        $recentPosts = Post::where('is_published', true)->latest()->take(3)->get();
 
         return view('index', [
             'featuredPosts' => $featuredPosts,

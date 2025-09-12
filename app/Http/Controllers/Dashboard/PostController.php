@@ -8,6 +8,8 @@ use App\Models\Post;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class PostController extends Controller
 {
@@ -41,6 +43,7 @@ class PostController extends Controller
                 'content' => 'required|string|min:50',
                 'thumbnail_path' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
                 'category_id' => 'required|exists:categories,id',
+                'is_published' => 'boolean'
             ],
             [
                 "thumbnail_path.max" => "The thumbnail may not be larger than 2MB",
@@ -68,7 +71,7 @@ class PostController extends Controller
     {
         $categories = Category::orderBy('title', 'asc')->get();
 
-        return view('dashboard.posts.edit',[
+        return view('dashboard.posts.edit', [
             'categories' => $categories,
             'post' => $post
         ]);
@@ -76,6 +79,41 @@ class PostController extends Controller
 
     public function update(Request $request, Post $post)
     {
-        dd($request->all());
+        $validatedData = $request->validate(
+            [
+                'title' => [
+                    'required',
+                    'string',
+                    'max:255',
+                    Rule::unique('posts')
+                        ->ignore($post->id)
+                ],
+                'content' => 'required|string|min:50',
+                'thumbnail_path' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+                'category_id' => 'required|exists:categories,id',
+                'is_published' => 'boolean'
+            ],
+            [
+                "thumbnail_path.max" => "The thumbnail may not be larger than 2MB",
+                "thumbnail_path.mimes" => "The thumbnail only support jpeg,png,jpg,gif,svg,webp files.",
+                "category_id.required" => "Please select proper category.",
+            ]
+        );
+
+        if ($request->hasFile('thumbnail_path')) {
+            if ($post->thumbnail_path) {
+                Storage::disk('public')->delete($post->thumbnail_path);
+            }
+
+            $validatedData['thumbnail_path'] = $request->file('thumbnail_path')->store('thumbnails', 'public');
+        }
+
+        $post->update($validatedData);
+
+        return redirect('/dashboard/posts')
+            ->with("message", [
+                "type" => "success",
+                "text" => "Post Has Been Updated Successfully!"
+            ]);
     }
 }
