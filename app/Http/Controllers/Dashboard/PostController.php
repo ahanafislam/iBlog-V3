@@ -62,4 +62,9 @@ class PostController extends Controller
                 "text" => "Post Has Been Added Successfully!"
             ]);
     }
+
+    public function edit(): View
+    {
+        return view('dashboard.posts.edit');
+    }
 }
