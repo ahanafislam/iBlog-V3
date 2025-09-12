@@ -9,8 +9,11 @@ Route::get('/', [DashboardController::class, 'index']);
 
 // Categories Routes
 Route::get('/categories', [CategoryController::class, 'index']);
-Route::get('/categories/create', [CategoryController::class, 'create']);
-Route::post('/categories/create', [CategoryController::class, 'store']);
+
+Route::middleware('can:admin-access')->group(function () {
+    Route::get('/categories/create', [CategoryController::class, 'create']);
+    Route::post('/categories/create', [CategoryController::class, 'store']);
+});
 
 // Posts Routes
 $post = 'App\Models\Post';
