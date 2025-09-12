@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Post;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -35,7 +36,7 @@ class PostController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $validatedData = $request->validate(
             [
@@ -77,7 +78,7 @@ class PostController extends Controller
         ]);
     }
 
-    public function update(Request $request, Post $post)
+    public function update(Request $request, Post $post): RedirectResponse
     {
         $validatedData = $request->validate(
             [
@@ -114,6 +115,21 @@ class PostController extends Controller
             ->with("message", [
                 "type" => "success",
                 "text" => "Post Has Been Updated Successfully!"
+            ]);
+    }
+
+    public function destroy(Post $post): RedirectResponse
+    {
+        if ($post->thumbnail_path) {
+            Storage::disk('public')->delete($post->thumbnail_path);
+        }
+
+        $post->delete();
+
+        return redirect('/dashboard/posts')
+            ->with("message", [
+                "type" => "success",
+                "text" => "Post Has Been Deleted Successfully!"
             ]);
     }
 }

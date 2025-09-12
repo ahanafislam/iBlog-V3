@@ -41,33 +41,41 @@
                 </thead>
                 <tbody class="bg-white divide-y divide-gray-200">
                     @foreach ($posts as $post)
-                        <tr class="cursor-pointer" data-href="/posts/{{ $post->id }}">
-                            <td class="px-2 py-4 text-sm font-medium text-gray-900 hover-target" title="Click For Read More">
-                                @if ($post->thumbnail_path)
-                                    <img src="{{ asset('storage/' . $post->thumbnail_path) }}" alt="Thumbnail"
-                                        class="w-16 h-10 object-cover rounded-md">
-                                @else
-                                    <img src="{{ Vite::asset('resources/images/default_thumb.png') }}" alt="Default Thumbnail"
-                                        class="w-16 h-10 object-cover rounded-md">
-                                @endif
-                            </td>
-                            <td class="px-2 py-4 text-sm font-medium text-gray-900 hover-target" title="Click For Read More">
-                                {{ \App\Helpers\StringHelper::postPreview($post->title, 10) }}
-                            </td>
-                            <td class="px-2 py-4 text-sm text-gray-500 hover-target" title="Click For Read More">
-                                {{ \App\Helpers\StringHelper::postPreview($post->content, 30) }}
-                            </td>
-                            <td class="px-2 py-4 text-sm text-gray-500 hover-target" title="Click For Read More">
-                                {{ $post->author->name }}
-                            </td>
-                            <td class="px-2 py-4 text-sm text-gray-500 hover-target" title="Click For Read More">
-                                {{ $post->category->title }}
-                            </td>
-                            <td class="px-2 py-4 text-sm font-medium actions-column cursor-default">
-                                <a href="/dashboard/posts/{{$post->id}}/edit" class="text-indigo-600 hover:text-indigo-900 mr-2" title="Click For Edit">Edit</a>
-                                <a href="#" class="text-red-600 hover:text-red-900" title="Click For Delete">Delete</a>
-                            </td>
-                        </tr>
+                    <tr class="cursor-pointer" data-href="/posts/{{ $post->id }}">
+                        <td class="px-2 py-4 text-sm font-medium text-gray-900 hover-target"
+                            title="Click For Read More">
+                            @if ($post->thumbnail_path)
+                            <img src="{{ asset('storage/' . $post->thumbnail_path) }}" alt="Thumbnail"
+                                class="w-16 h-10 object-cover rounded-md">
+                            @else
+                            <img src="{{ Vite::asset('resources/images/default_thumb.png') }}" alt="Default Thumbnail"
+                                class="w-16 h-10 object-cover rounded-md">
+                            @endif
+                        </td>
+                        <td class="px-2 py-4 text-sm font-medium text-gray-900 hover-target"
+                            title="Click For Read More">
+                            {{ \App\Helpers\StringHelper::postPreview($post->title, 10) }}
+                        </td>
+                        <td class="px-2 py-4 text-sm text-gray-500 hover-target" title="Click For Read More">
+                            {{ \App\Helpers\StringHelper::postPreview($post->content, 30) }}
+                        </td>
+                        <td class="px-2 py-4 text-sm text-gray-500 hover-target" title="Click For Read More">
+                            {{ $post->author->name }}
+                        </td>
+                        <td class="px-2 py-4 text-sm text-gray-500 hover-target" title="Click For Read More">
+                            {{ $post->category->title }}
+                        </td>
+                        <td class="px-2 py-4 text-sm font-medium actions-column cursor-default">
+                            <div class="flex items-center">
+                                <a href="/dashboard/posts/{{$post->id}}/edit"
+                                    class="text-indigo-600 hover:text-indigo-900" title="Click For Edit">Edit</a>
+                                <button type="button" class="text-red-600 hover:text-red-900 ml-4 delete-button"
+                                    data-url="/dashboard/posts/{{ $post->id }}">
+                                    Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
                     @endforeach
                 </tbody>
             </table>
@@ -77,20 +85,21 @@
             {{ $posts->links() }}
         </div>
     </div>
+
+    <x-ui.delete-modal title="Delete Post" text="Are you sure you want to delete this post? This action cannot be undone." />
+
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // Logic for clickable table rows
             const rows = document.querySelectorAll('tr[data-href]');
-
             rows.forEach(row => {
                 const hoverTargets = row.querySelectorAll('.hover-target');
-
                 row.addEventListener('click', function(event) {
                     if (event.target.closest('.actions-column')) {
                         return;
                     }
                     window.location.href = this.dataset.href;
                 });
-
                 row.addEventListener('mouseover', function(event) {
                     if (event.target.closest('.actions-column')) {
                         hoverTargets.forEach(td => td.classList.remove('bg-gray-100'));
@@ -98,11 +107,12 @@
                         hoverTargets.forEach(td => td.classList.add('bg-gray-100'));
                     }
                 });
-
                 row.addEventListener('mouseout', function() {
                     hoverTargets.forEach(td => td.classList.remove('bg-gray-100'));
                 });
             });
+
+
         });
     </script>
 </x-layouts.dashboard>

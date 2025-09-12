@@ -83,6 +83,8 @@
         });
     </script>
     {{-- End Script Section --}}
+
+    @stack('scripts')
 </body>
 
 </html>

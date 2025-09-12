@@ -20,3 +20,4 @@ Route::get('/posts/create', [PostController::class, 'create'])->name('post.creat
 Route::post('/posts/create', [PostController::class, 'store'])->middleware("can:create,{$post}");
 Route::get('/posts/{post}/edit', [PostController::class, 'edit'])->middleware('can:update,post');
 Route::put('/posts/{post}', [PostController::class, 'update'])->middleware('can:update,post');
+Route::delete('/posts/{post}', [PostController::class, 'destroy'])->name('posts.destroy')->middleware('can:delete,post');

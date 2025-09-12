@@ -34,7 +34,7 @@
 
             {{-- Start thumbnail_path Section --}}
             <div>
-                <label for="thumbnail_path" class="block text-sm font-medium text-gray-700">thumbnail_path</label>
+                <label for="thumbnail_path" class="block text-sm font-medium text-gray-700">Thumbnail</label>
                 <input type="file" id="thumbnail_path" name="thumbnail_path"
                     class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
                 @error('thumbnail_path')
